@@ -6,9 +6,14 @@
 f=$(mktemp) && { if command -v curl >/dev/null; then curl -fL 'https://github.com/hb2013/dokku-ops-install/releases/latest/download/install.sh' -o "$f"; else wget -O "$f" 'https://github.com/hb2013/dokku-ops-install/releases/latest/download/install.sh'; fi; } && bash "$f" && rm -f "$f"
 ```
 
-首次安装会启动面板和后台服务，设置开机启动，并在登录验证通过后显示地址、账号 `elive` 和随机密码。请保存密码。再次执行会启动现有服务并保留原配置。
+首次安装会启动面板和后台服务，设置开机启动，并在登录验证通过后显示地址、账号 `elive` 和随机密码。请保存密码。再次执行会更新程序，保留原账号、密码、配置和数据，无需先卸载。
 
-面板默认通过 HTTPS 监听 IPv4 端口 9077。首次访问请核对安装时显示的自签名证书指纹。云服务器需允许管理端访问该端口。若服务器通过 NAT 上网，可在安装前设置 `DOKKU_OPS_HOST` 为公网 IPv4 地址或域名。可用 `DOKKU_OPS_PORT` 更改端口。
+面板域名可选。首次安装直接回车使用 `https://服务器IP:9077/`，再次安装直接回车保留原地址。使用域名时请先将 DNS 指向服务器。输入面板域名后，安装程序会自动配置反代，面板端口仅监听本机。
+
+- 选择 1 使用 HTTPS 回源，开放 80 和 443。首次直接访问时核对安装时显示的自签名证书指纹。
+- 选择 2 使用 Cloudflare 灵活模式，开启 DNS 代理和“始终使用 HTTPS”。源站只需允许 Cloudflare 访问 80 端口。浏览器到 Cloudflare 是 HTTPS，Cloudflare 到源站是明文 HTTP。
+
+也可以用 `DOKKU_OPS_HOST` 指定公网 IPv4 地址或域名，用 `DOKKU_OPS_PROXY` 指定 `https` 或 `cloudflare`。首次安装可设置 `DOKKU_OPS_PORT` 更改面板端口。
 
 新装面板的存储、备份计划和通知配置为空。登录后可在「服务器」检测当前环境或安装 Dokku。
 
